@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Thel Thel Puto 💌</title>
+  <style>
+    :root{
+      /* ===== Luxury palette ===== */
+      --bgA:#07070b;
+      --bgB:#0b0b12;
+      --card:#0e0e16cc;
+      --glass:#0f0f18b8;
+      --text:#f8fafc;
+      --muted:#cbd5e1;
+      --gold1:#f7d774;
+      --gold2:#b8891a;
+      --pink:#ff4fa2;
+      --red:#ff2d55;
+      --ink:#0b0b12;
+      --shadow: 0 28px 90px rgba(0,0,0,.55);
+      --shadow2: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 28px;
+    }
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1100px 800px at 18% 18%, rgba(255,79,162,.10), transparent 60%),
+        radial-gradient(1100px 800px at 78% 62%, rgba(247,215,116,.12), transparent 55%),
+        radial-gradient(900px 700px at 50% 85%, rgba(255,45,85,.10), transparent 60%),
+        linear-gradient(135deg, var(--bgA), var(--bgB));
+      overflow:hidden;
+      padding:24px;
+    }
+
+    /* Subtle luxury grain */
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.12;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    /* Soft gold highlight sweep */
+    body:after{
+      content:"";
+      position:fixed;
+      inset:-30%;
+      pointer-events:none;
+      background: linear-gradient(115deg, transparent 35%, rgba(247,215,116,.10) 45%, rgba(255,79,162,.06) 55%, transparent 65%);
+      transform: rotate(8deg);
+      filter: blur(10px);
+      opacity:.7;
+      animation: sweep 7s ease-in-out infinite;
+    }
+
+    @keyframes sweep{
+      0%,100%{ transform: translateX(-2%) rotate(8deg); opacity:.55; }
+      50%{ transform: translateX(2%) rotate(8deg); opacity:.75; }
+    }
+
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.45;
+      filter: blur(.1px);
+    }
+
+    .heart{
+      position:absolute;
+      font-size:18px;
+      animation: floatUp linear infinite;
+      transform: translateY(110vh);
+      opacity:.9;
+      text-shadow: 0 10px 25px rgba(0,0,0,.35);
+    }
+
+    @keyframes floatUp{
+      from{ transform: translateY(110vh) translateX(0) rotate(0deg); opacity:0; }
+      12%{opacity:.8;}
+      to{ transform: translateY(-20vh) translateX(70px) rotate(18deg); opacity:0; }
+    }
+
+    .stage{
+      width:min(720px, 100%);
+      position:relative;
+      z-index:2;
+    }
+
+    .glass{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(14px);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    /* ====== ENVELOPE ====== */
+    .envelopeWrap{
+      padding:22px;
+      text-align:center;
+      transform-origin:center;
+      transition: opacity .55s ease, transform .55s ease;
+    }
+
+    .miniBadge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(247,215,116,.20);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+
+    .headline{
+      margin:16px 0 6px;
+      font-size: clamp(22px, 3vw, 34px);
+      letter-spacing:-0.02em;
+      line-height:1.12;
+    }
+
+    .headline span{
+      background: linear-gradient(90deg, var(--gold1), #fff, var(--pink));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .sub{
+      margin:0 auto 18px;
+      color:rgba(248,250,252,.78);
+      font-size: 15.5px;
+      line-height:1.55;
+      max-width: 52ch;
+    }
+
+    .envelope{
+      width:min(520px, 100%);
+      margin: 18px auto 10px;
+      position:relative;
+      aspect-ratio: 16/10;
+      border-radius: 22px;
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      border: 1px solid rgba(247,215,116,.22);
+      cursor:pointer;
+      transform: translateZ(0);
+      transition: transform .18s ease;
+    }
+
+    .envelope:hover{ transform: translateY(-2px); }
+    .envelope:active{ transform: translateY(0px) scale(.995); }
+
+    /* envelope body */
+    .envBody{
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(700px 300px at 50% 0%, rgba(247,215,116,.10), transparent 60%),
+        radial-gradient(700px 360px at 20% 70%, rgba(255,79,162,.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    }
+
+    /* Letter paper */
+    .letter{
+      position:absolute;
+      left:50%;
+      top:18%;
+      transform: translateX(-50%);
+      width: min(420px, 86%);
+      height: 72%;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ffffff, #fff6fb);
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 22px 55px rgba(0,0,0,.28);
+      z-index: 2;
+      overflow:hidden;
+
+      /* Start hidden inside envelope */
+      translate: 0 52%;
+      transition: translate .85s cubic-bezier(.18,.95,.22,1);
+    }
+
+    .letterTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 16px;
+      border-bottom: 1px solid rgba(0,0,0,.06);
+      background: radial-gradient(700px 180px at 20% 0%, rgba(255,79,162,.16), transparent 60%);
+    }
+
+    .stamp{
+      width:40px;
+      height:40px;
+      border-radius: 14px;
+      display:grid;
+      place-items:center;
+      background: radial-gradient(circle at 30% 30%, #ffdca0, #b8891a 72%);
+      color:#0b0b12;
+      font-size:18px;
+      box-shadow: 0 16px 30px rgba(184,137,26,.22);
+      border: 1px solid rgba(255,255,255,.55);
+    }
+
+    .lines{
+      width: 62%;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      opacity:.8;
+    }
+
+    .lines span{
+      display:block;
+      height:10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(15,23,42,.16), rgba(15,23,42,.05));
+    }
+
+    .lines span:nth-child(2){ width: 82%; }
+    .lines span:nth-child(3){ width: 68%; }
+
+    .letterBody{
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .miniTitle{
+      font-weight: 950;
+      letter-spacing: -0.02em;
+      color:#0b0b12;
+    }
+
+    .miniText{
+      color: rgba(15,23,42,.72);
+      font-size: 14px;
+    }
+
+    /* bottom folds */
+    .foldBottom{
+      position:absolute;
+      left:0; right:0; bottom:0;
+      height:62%;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.14));
+      clip-path: polygon(0 100%, 50% 35%, 100% 100%, 100% 0, 0 0);
+      opacity:.9;
+    }
+
+    .foldLeft{
+      position:absolute;
+      left:0; bottom:0;
+      width:52%; height:62%;
+      background: linear-gradient(135deg, rgba(0,0,0,.18), rgba(255,255,255,.12));
+      clip-path: polygon(0 100%, 0 0, 100% 100%);
+      opacity:.95;
+    }
+
+    .foldRight{
+      position:absolute;
+      right:0; bottom:0;
+      width:52%; height:62%;
+      background: linear-gradient(225deg, rgba(0,0,0,.18), rgba(255,255,255,.12));
+      clip-path: polygon(100% 100%, 0 100%, 100% 0);
+      opacity:.95;
+    }
+
+    /* top flap */
+    .flap{
+      position:absolute;
+      left:0; right:0; top:0;
+      height:62%;
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+      clip-path: polygon(0 0, 100% 0, 50% 78%);
+      transform-origin: top;
+      transition: transform .65s cubic-bezier(.18,.95,.22,1);
+      box-shadow: 0 18px 30px rgba(0,0,0,.22);
+    }
+
+    /* wax seal */
+    .seal{
+      position:absolute;
+      left:50%;
+      top:56%;
+      transform: translate(-50%,-50%);
+      width:72px;
+      height:72px;
+      border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, #ff8bb8, #ff2d55 72%);
+      box-shadow: 0 20px 45px rgba(255,45,85,.22);
+      display:grid;
+      place-items:center;
+      border: 1px solid rgba(247,215,116,.40);
+    }
+
+    .seal span{
+      font-weight:1000;
+      color:white;
+      letter-spacing:.5px;
+      font-size: 18px;
+      transform: translateY(-1px);
+      text-shadow: 0 10px 20px rgba(0,0,0,.35);
+    }
+
+    /* USER REQUEST: Tap text should be black */
+    .tapHint{
+      margin-top: 10px;
+      font-size: 13px;
+      color: #0b0b12;
+      font-weight: 900;
+      background: rgba(255,255,255,.86);
+      display:inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,0,0,.08);
+    }
+
+    /* When opened */
+    .opened .flap{ transform: rotateX(180deg); }
+    .opened .letter{ translate: 0 6%; }
+
+    /* ====== MAIN CARD (Question) ====== */
+    .card{
+      display:none;
+      padding:28px;
+      text-align:center;
+      position:relative;
+    }
+
+    .card.show{ display:block; }
+
+    /* Premium intro animation for main card (smoother) */
+    .card.popIn{
+      animation: popIn .95s cubic-bezier(.16,1,.25,1) both;
+    }
+
+    @keyframes popIn{
+      0%{ opacity:0; transform: translateY(18px) scale(.975); filter: blur(10px); }
+      55%{ opacity:1; transform: translateY(-2px) scale(1.005); filter: blur(2px); }
+      100%{ opacity:1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    h1{
+      margin:18px 0 10px;
+      font-size: clamp(26px, 3.2vw, 40px);
+      letter-spacing:-0.03em;
+      line-height:1.05;
+    }
+
+    p{
+      margin:0 0 18px;
+      color: rgba(248,250,252,.72);
+      font-size: 15.5px;
+      line-height:1.55;
+    }
+
+    /* ===== Buttons area ===== */
+    .btnRow{
+      margin-top:16px;
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      flex-wrap:wrap;
+      position:relative;
+      width: min(520px, 100%);
+      margin-left:auto;
+      margin-right:auto;
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(247,215,116,.14);
+      background: rgba(255,255,255,.04);
+      overflow: visible;
+      align-items: center;
+      z-index: 2;
+    }
+
+    /* Big area where the running NO button can move freely */
+    .playground{
+      position:relative;
+      width:min(720px, 100%);
+      height: 360px;
+      margin: 14px auto 0;
+      border-radius: 26px;
+      border: 1px solid rgba(247,215,116,.10);
+      background:
+        radial-gradient(900px 500px at 50% 0%, rgba(255,79,162,.08), transparent 60%),
+        radial-gradient(900px 500px at 80% 80%, rgba(247,215,116,.08), transparent 60%),
+        rgba(255,255,255,.02);
+      overflow:hidden;
+      z-index: 1;
+    }
+
+    button{
+      border:0;
+      padding:14px 20px;
+      border-radius:18px;
+      font-size:16px;
+      font-weight:1000;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+      min-width: 160px;
+      will-change: transform, left, top;
+    }
+
+    button:active{ transform: scale(.985); }
+
+    .yes{
+      background: linear-gradient(180deg, #22c55e, #16a34a);
+      color:white;
+      box-shadow: 0 18px 44px rgba(22,163,74,.22);
+      position: relative;
+      z-index: 3;
+    }
+
+    .no{
+      background: linear-gradient(180deg, #ff4fa2, #ff2d55);
+      color:white;
+      box-shadow: 0 18px 44px rgba(255,45,85,.20);
+      position:relative;
+      z-index: 4;
+    }
+
+    .yes:hover{ transform: translateY(-2px); }
+
+    .footer{
+      margin-top:16px;
+      font-size:13px;
+      color:rgba(248,250,252,.55);
+    }
+
+    /* ====== YES MODAL ====== */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,.55);
+      padding:24px;
+      z-index:50;
+    }
+
+    .modal.show{ display:flex; }
+
+    .modalCard{
+      width:min(620px, 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,245,251,.96));
+      border-radius:30px;
+      padding:26px;
+      box-shadow: var(--shadow);
+      text-align:center;
+      border:1px solid rgba(0,0,0,.06);
+    }
+
+    .big{
+      font-size:54px;
+      margin:4px 0 10px;
+    }
+
+    .msg{
+      font-size:20px;
+      font-weight:1000;
+      margin:0 0 6px;
+      letter-spacing:-0.02em;
+      color:#0b0b12;
+    }
+
+    .sub2{
+      margin:0 auto 18px;
+      color: rgba(15,23,42,.72);
+      max-width: 56ch;
+      line-height:1.6;
+      white-space: pre-line;
+    }
+
+    .close{
+      background:#0b0b12;
+      color:white;
+      min-width: 200px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.22);
+    }
+
+    .tiny{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(15,23,42,.55);
+    }
+
+    @media (max-width:520px){
+      button{ min-width: 150px; }
+      .playground{ height: 420px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts background -->
+  <div class="hearts" id="hearts"></div>
+
+  <div class="stage">
+
+    <!-- ENVELOPE SCREEN -->
+    <section class="glass envelopeWrap" id="envelopeScreen">
+      <div class="miniBadge">💌 A letter for you</div>
+      <h2 class="headline">For <span id="herNameTop">Thel Thel Puto</span> 💖</h2>
+      <p class="sub">
+        Tap the envelope to open. I made this just for you.
+      </p>
+
+      <div class="envelope" id="envelope" aria-label="Open the envelope" role="button" tabindex="0">
+        <div class="envBody"></div>
+
+        <!-- Letter paper (slides out) -->
+        <div class="letter" id="letter">
+          <div class="letterTop">
+            <div class="stamp">💗</div>
+            <div class="lines">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="letterBody">
+            <div class="miniTitle">To <span id="herNameLetter">Thel Thel Puto</span></div>
+            <div class="miniText">I made a small surprise for you…</div>
+          </div>
+        </div>
+
+        <div class="flap"></div>
+        <div class="foldBottom"></div>
+        <div class="foldLeft"></div>
+        <div class="foldRight"></div>
+        <div class="seal"><span>TT</span></div>
+      </div>
+
+      <div class="tapHint">(Tap once) ✨</div>
+    </section>
+
+    <!-- MAIN QUESTION CARD -->
+    <main class="glass card" id="card">
+      <div class="miniBadge">💘 Valentine Question</div>
+      <h1>Will you be my Valentine? 💘</h1>
+
+      <p>
+        I don’t need expensive things. I just need you.
+        <br />
+        But if you say yes… I’m officially the luckiest guy alive 😭❤️
+      </p>
+
+      <div class="btnRow" id="btnRow">
+        <button class="yes" id="yesBtn">Yes 🥰</button>
+        <button class="no" id="noBtn">No 🙄</button>
+      </div>
+
+      <!-- Big area where the NO button can run freely -->
+      <div class="playground" id="playground" aria-hidden="true"></div>
+
+      <div class="footer">Made with love by <span id="myName">Yeye</span> ❤️</div>
+    </main>
+
+  </div>
+
+  <!-- YES modal -->
+  <section class="modal" id="modal">
+    <div class="modalCard">
+      <div class="big">🎉💞</div>
+      <p class="msg" id="yesMsg">Ar pl 😭❤️</p>
+      <p class="sub2" id="yesSub">Nhate lyk ma lr Thel Thel
+Lu Yote Mar lay ko naw</p>
+
+      <button class="close" id="closeBtn">Okay baby 😚</button>
+      <div class="tiny">(Screenshot this and send it to me 😌)</div>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================
+    // ⭐ EASY CUSTOMIZATION (edit only this part)
+    // =========================================================
+    const HER_NAME = "Thel Thel Puto";
+    const MY_NAME  = "Yeye";
+
+    // Wax seal letters (2–3 letters looks best)
+    const SEAL_TEXT = "TT";
+
+    // Yes message
+    const YES_MESSAGE = "Hehe rbwrr Taw dl Puto ly  😭❤️";
+
+    // IMPORTANT: use \n for new lines in JavaScript strings
+    // FIXED: this must be ONE valid string (your previous version broke JS)
+    const YES_SUBTEXT = "Love you bby puto ly ouu mwah 💖";
+
+    // =========================================================
+
+    // Apply names (SAFE: check elements exist)
+    const elHerNameTop = document.getElementById('herNameTop');
+    const elHerNameLetter = document.getElementById('herNameLetter');
+    const elMyName = document.getElementById('myName');
+    const elSeal = document.querySelector('.seal span');
+    const elYesMsg = document.getElementById('yesMsg');
+    const elYesSub = document.getElementById('yesSub');
+
+    if(elHerNameTop) elHerNameTop.textContent = HER_NAME;
+    if(elHerNameLetter) elHerNameLetter.textContent = HER_NAME;
+    if(elMyName) elMyName.textContent = MY_NAME;
+    if(elSeal) elSeal.textContent = SEAL_TEXT;
+    if(elYesMsg) elYesMsg.textContent = YES_MESSAGE;
+    if(elYesSub) elYesSub.textContent = YES_SUBTEXT;
+
+    // Hearts background
+    const hearts = document.getElementById('hearts');
+    const heartEmojis = ["💗","💖","💘","💕","💞","💓","❤️"]; 
+
+    function spawnHeart(){
+      if(!hearts) return;
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.animationDuration = (6 + Math.random()*7) + 's';
+      h.style.fontSize = (14 + Math.random()*18) + 'px';
+      h.style.opacity = (0.28 + Math.random()*0.42);
+      hearts.appendChild(h);
+      setTimeout(()=> h.remove(), 14000);
+    }
+
+    for(let i=0;i<18;i++) setTimeout(spawnHeart, i*280);
+    setInterval(spawnHeart, 520);
+
+    // Screens
+    const envelopeScreen = document.getElementById('envelopeScreen');
+    const envelope = document.getElementById('envelope');
+    const card = document.getElementById('card');
+
+    function openEnvelope(){
+      if(!envelope || !envelopeScreen || !card) return;
+      if(envelope.classList.contains('opened')) return;
+      envelope.classList.add('opened');
+
+      // smooth fade out like before
+      setTimeout(() => {
+        envelopeScreen.style.opacity = '0';
+        envelopeScreen.style.transform = 'translateY(-8px) scale(.985)';
+      }, 520);
+
+      setTimeout(() => {
+        envelopeScreen.style.display = 'none';
+        card.classList.add('show');
+        card.classList.add('popIn');
+        for(let i=0;i<18;i++) setTimeout(spawnHeart, i*45);
+      }, 1100);
+    }
+
+    if(envelope){
+      envelope.addEventListener('click', openEnvelope);
+      envelope.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') openEnvelope();
+      });
+    }
+
+    // Buttons
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn  = document.getElementById('noBtn');
+    const playground = document.getElementById('playground');
+    const modal = document.getElementById('modal');
+    const closeBtn = document.getElementById('closeBtn');
+
+    if(yesBtn && modal){
+      yesBtn.addEventListener('click', () => {
+        modal.classList.add('show');
+        for(let i=0;i<28;i++) setTimeout(spawnHeart, i*35);
+      });
+    }
+
+    if(closeBtn && modal){
+      closeBtn.addEventListener('click', () => {
+        modal.classList.remove('show');
+      });
+    }
+
+    if(modal){
+      modal.addEventListener('click', (e) => {
+        if(e.target === modal) modal.classList.remove('show');
+      });
+    }
+
+    // The "No" button runs away 😈
+    let noCount = 0;
+
+    // Change text list (FIXED: commas were missing in your version)
+    const noTexts = [
+      "No 🙄",
+      "Are you sure? 😳",
+      "Really?? 🥺",
+      "Ar pl 😭❤️",
+      "Nhate lyk ma lr Thel Thel",
+      "Lu Yote Mar lay ko naw",
+      "Cx tot bu lr Thel Thel ka 😭",
+      "BABE 😤",
+      "Kyi pr lr 😵",
+      "Just press YES 😚",
+      "Yes ko Press lyk pr tot 😚"
+    ];
+
+    function moveNoButton(){
+      if(!noBtn || !playground || !yesBtn) return;
+
+      noCount++;
+
+      // Make the Yes button grow slightly each time
+      const scale = Math.min(1 + noCount*0.08, 1.55);
+      yesBtn.style.transform = `scale(${scale})`;
+
+      noBtn.textContent = noTexts[Math.min(noCount, noTexts.length-1)];
+
+      // Move the NO button into the playground so it can escape the small row
+      if(noBtn.parentElement !== playground){
+        playground.appendChild(noBtn);
+      }
+
+      // Make sure playground is measured AFTER moving
+      const rect = playground.getBoundingClientRect();
+
+      // Force size for first move (when button is newly appended)
+      const btnW = noBtn.offsetWidth || 160;
+      const btnH = noBtn.offsetHeight || 52;
+
+      const padding = 14;
+      const maxX = Math.max(padding, rect.width - btnW - padding);
+      const maxY = Math.max(padding, rect.height - btnH - padding);
+
+      const x = padding + Math.random() * (maxX - padding);
+      const y = padding + Math.random() * (maxY - padding);
+
+      // absolute inside playground
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top  = y + 'px';
+
+      // smooth transition
+      noBtn.style.transition = 'left .22s ease, top .22s ease, transform .12s ease';
+
+      // tiny shake
+      noBtn.style.transform = 'scale(1.01)';
+      setTimeout(()=> noBtn.style.transform = 'scale(1)', 120);
+    }
+
+    if(noBtn){
+      // Desktop hover + mobile tap
+      noBtn.addEventListener('mouseenter', moveNoButton);
+      noBtn.addEventListener('click', moveNoButton);
+    }
+
+    // =========================================================
+    // Tiny "tests" (won't show to your girlfriend)
+    // =========================================================
+    console.assert(Array.isArray(heartEmojis), 'heartEmojis must be an array');
+    console.assert(typeof YES_SUBTEXT === 'string', 'YES_SUBTEXT must be a string');
+    console.assert(document.getElementById('btnRow'), 'btnRow missing');
+    console.assert(document.getElementById('playground'), 'playground missing');
+    console.assert(noTexts.length >= 5, 'noTexts should have at least 5 items');
+    console.assert(noTexts.every(t => typeof t === 'string'), 'All noTexts must be strings');
+  </script>
+</body>
+</html>
